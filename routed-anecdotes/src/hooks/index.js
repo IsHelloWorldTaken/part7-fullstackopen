@@ -1,4 +1,5 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import anecdoteService from "../services/anecdotes"
 
 export const useField = (type) => {
   const [ value, setValue ] = useState('')
@@ -12,4 +13,15 @@ export const useField = (type) => {
   }
 
   return { type, value, onChange, reset }
+}
+
+
+export const useAnecdotes = () => {
+  const [ anecdotes, setAnecdotes ] = useState([])
+
+  useEffect(() => {
+    anecdoteService.getAll().then(response => setAnecdotes(response))
+  }, [])
+
+  return { anecdotes }
 }
