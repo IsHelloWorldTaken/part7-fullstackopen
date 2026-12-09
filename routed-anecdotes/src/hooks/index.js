@@ -23,5 +23,13 @@ export const useAnecdotes = () => {
     anecdoteService.getAll().then(response => setAnecdotes(response))
   }, [])
 
-  return { anecdotes }
+  const addAnecdote = (newAnecdoteObject) => {
+    anecdoteService
+      .createNew(newAnecdoteObject)
+      .then(response => {
+        setAnecdotes([ ...anecdotes, response ])
+      })
+  }
+
+  return { anecdotes, addAnecdote }
 }
