@@ -15,11 +15,46 @@
       "id": "2"
     },
     {
-      "content": "new anecdote",
-      "author": "me",
-      "info": "https://localhost:3301",
+      "content": "asd",
+      "author": "asd",
+      "info": "asd",
       "votes": 0,
-      "id": "xYtwvJK6swA"
+      "id": "3S4UK8H2lbE"
+    },
+    {
+      "content": "qwe",
+      "author": "qwe",
+      "info": "qwe",
+      "votes": 0,
+      "id": "De11mjpiWlk"
+    },
+    {
+      "content": "hello",
+      "author": "asd",
+      "info": "asd",
+      "votes": 0,
+      "id": "WmndTlNFuL0"
+    },
+    {
+      "content": "asd",
+      "author": "asd",
+      "info": "asd",
+      "votes": 0,
+      "id": "q87jtZYz0sw"
+    },
+    {
+      "content": "asd",
+      "author": "asd",
+      "info": "asd",
+      "votes": 0,
+      "id": "QUbULsb9kqk"
+    },
+    {
+      "content": "asdasdasds",
+      "author": "asdasd",
+      "info": "asdasd",
+      "votes": 0,
+      "id": "iWRWEVCYUvw"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

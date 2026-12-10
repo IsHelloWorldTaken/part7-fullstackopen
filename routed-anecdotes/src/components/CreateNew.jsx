@@ -1,10 +1,13 @@
 import { useNavigate } from "react-router"
 import { useField } from "../hooks/index"
+import { useAnecdotes } from "../hooks/index"
 
-const CreateNew = ({ addAnecdote }) => {
-  const content = useField('text')
-  const author = useField('text')
-  const info = useField('text')
+const CreateNew = () => {
+  const { reset: resetContent, ...content } = useField('text')
+  const { reset: resetAuthor, ...author } = useField('text')
+  const { reset: resetInfo, ...info } = useField('text')
+
+  const { addAnecdote } = useAnecdotes()
 
   const navigate = useNavigate()
 
@@ -22,9 +25,9 @@ const CreateNew = ({ addAnecdote }) => {
   const handleReset = (e) => {
     e.preventDefault()
 
-    content.reset()
-    author.reset()
-    info.reset()
+    resetContent()
+    resetAuthor()
+    resetInfo()
   }
 
   return (
@@ -35,24 +38,21 @@ const CreateNew = ({ addAnecdote }) => {
           content
           <input
             name="content"
-            value={content.value}
-            onChange={content.onChange}
+            {...content}
           />
         </div>
         <div>
           author
           <input
             name="author"
-            value={author.value}
-            onChange={author.onChange}
+            {...author}
           />
         </div>
         <div>
           url for more info
           <input
             name="info"
-            value={info.value}
-            onChange={info.onChange}
+            {...info}
           />
         </div>
         <button>create</button>

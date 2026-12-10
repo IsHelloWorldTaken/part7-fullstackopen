@@ -15,13 +15,12 @@ export const useField = (type) => {
   return { type, value, onChange, reset }
 }
 
-
 export const useAnecdotes = () => {
   const [ anecdotes, setAnecdotes ] = useState([])
 
   useEffect(() => {
     anecdoteService.getAll().then(response => setAnecdotes(response))
-  }, [])
+  }, [setAnecdotes])
 
   const addAnecdote = (newAnecdoteObject) => {
     anecdoteService
@@ -31,5 +30,13 @@ export const useAnecdotes = () => {
       })
   }
 
-  return { anecdotes, addAnecdote }
+  const deleteAnecdote = (id) => {
+    anecdoteService
+      .remove(id)
+      .then(() => {
+        setAnecdotes(anecdotes.filter(anecdote => anecdote.id !== id))
+      })
+  }
+
+  return { anecdotes, addAnecdote, deleteAnecdote }
 }
